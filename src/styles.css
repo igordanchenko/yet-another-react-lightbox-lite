@@ -1,7 +1,9 @@
+/* stylelint-disable-next-line plugin/use-baseline -- progressive enhancement; without :has(), scroll lock is skipped */
 html:has(.yarll__portal) {
   overscroll-behavior: none;
 }
 
+/* stylelint-disable-next-line plugin/use-baseline -- progressive enhancement; without :has(), scroll lock is skipped */
 body:has(.yarll__portal:not(.yarll__no_scroll_lock)) {
   height: 100%;
   overflow: hidden;

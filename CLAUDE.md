@@ -16,8 +16,10 @@ output.
   coverage or the 100% threshold fails on partial runs; add `-t "name"` to
   filter tests)
 - **Test UI:** `npm run test:ui`
-- **Lint:** `npm run lint` (oxlint, type-aware + `tsc`-equivalent type check:
-  `correctness` category + a few opt-ins in `.oxlintrc.json`)
+- **Lint:** `npm run lint` — `lint:js` (oxlint, type-aware + `tsc`-equivalent
+  type check: `correctness` category + a few opt-ins in `.oxlintrc.json`) +
+  `lint:css` (stylelint Baseline check; keep its year in sync with
+  `.browserslistrc`, which also sets lightningcss targets)
 - **Format:** `npm run format` (oxfmt, writes in place)
 - **Dev server:** `npm run dev` (Vite playground in `dev/`)
 - **Bundle size check:** `npm run size`
