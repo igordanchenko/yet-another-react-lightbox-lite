@@ -11,6 +11,7 @@
     "skipLibCheck": true,
     "moduleDetection": "force",
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true
   },
