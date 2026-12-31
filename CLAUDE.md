@@ -9,7 +9,7 @@ output.
 
 ## Commands
 
-- **Build:** `npm run build` (clean → rollup JS/`.d.ts` → lightningcss CSS)
+- **Build:** `npm run build` (clean → steamroll JS/`.d.ts` → lightningcss CSS)
 - **Test:** `npm run test` (Vitest, jsdom)
 - **Single test file:**
   `npx vitest run test/Lightbox.spec.tsx --coverage.enabled=false` (disable
