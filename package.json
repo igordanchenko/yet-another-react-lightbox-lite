@@ -28,6 +28,7 @@
   "scripts": {
     "prepare": "husky",
     "clean": "rimraf dist",
+    "typecheck": "tsc && tsc -p dev",
     "build": "npm-run-all clean build:*",
     "start": "npm-run-all clean --parallel \"build:* -- -w\"",
     "build:js": "steamroll",
@@ -42,7 +43,7 @@
     "dev:build": "vite build --config dev/vite.config.ts",
     "dev:preview": "vite preview --config dev/vite.config.ts",
     "size": "size-limit",
-    "ci": "npm-run-all build test lint size"
+    "ci": "npm-run-all typecheck build test lint size"
   },
   "peerDependencies": {
     "@types/react": "^18 || ^19",

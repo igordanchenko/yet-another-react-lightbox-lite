@@ -10,20 +10,22 @@ output.
 ## Commands
 
 - **Build:** `npm run build` (clean → steamroll JS/`.d.ts` → lightningcss CSS)
+- **Type check:** `npm run typecheck` (`tsc` for `src`, `test`, and the vitest
+  config, then for `dev`; the build only checks `src`)
 - **Test:** `npm run test` (Vitest, jsdom)
 - **Single test file:**
   `npx vitest run test/Lightbox.spec.tsx --coverage.enabled=false` (disable
   coverage or the 100% threshold fails on partial runs; add `-t "name"` to
   filter tests)
 - **Test UI:** `npm run test:ui`
-- **Lint:** `npm run lint` — `lint:js` (oxlint, type-aware + `tsc`-equivalent
-  type check: `correctness` category + a few opt-ins in `.oxlintrc.json`) +
-  `lint:css` (stylelint Baseline check; keep its year in sync with
-  `.browserslistrc`, which also sets lightningcss targets)
+- **Lint:** `npm run lint` — `lint:js` (oxlint, type-aware: `correctness`
+  category + a few opt-ins in `.oxlintrc.json`) + `lint:css` (stylelint Baseline
+  check; keep its year in sync with `.browserslistrc`, which also sets
+  lightningcss targets)
 - **Format:** `npm run format` (oxfmt, writes in place)
 - **Dev server:** `npm run dev` (Vite playground in `dev/`)
 - **Bundle size check:** `npm run size`
-- **Full CI:** `npm run ci` (build + test + lint + size)
+- **Full CI:** `npm run ci` (typecheck + build + test + lint + size)
 
 ## Architecture
 

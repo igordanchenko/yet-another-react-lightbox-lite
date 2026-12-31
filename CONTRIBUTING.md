@@ -47,16 +47,17 @@ npm install
 
 ### Scripts
 
-| Script            | Purpose                                     |
-| ----------------- | ------------------------------------------- |
-| `npm run dev`     | Start the Vite dev server from `dev/`       |
-| `npm test`        | Run the Vitest suite                        |
-| `npm run test:ui` | Run Vitest with the interactive UI          |
-| `npm run lint`    | Lint and type-check with oxlint             |
-| `npm run format`  | Format with oxfmt (writes in place)         |
-| `npm run build`   | Build CSS + JS into `dist/`                 |
-| `npm run size`    | Print the minified + gzipped JS bundle size |
-| `npm run ci`      | Build + test + lint + size                  |
+| Script              | Purpose                                     |
+| ------------------- | ------------------------------------------- |
+| `npm run dev`       | Start the Vite dev server from `dev/`       |
+| `npm test`          | Run the Vitest suite                        |
+| `npm run test:ui`   | Run Vitest with the interactive UI          |
+| `npm run typecheck` | Type-check the sources, tests, and `dev/`   |
+| `npm run lint`      | Lint with oxlint and stylelint              |
+| `npm run format`    | Format with oxfmt (writes in place)         |
+| `npm run build`     | Build CSS + JS into `dist/`                 |
+| `npm run size`      | Print the minified + gzipped JS bundle size |
+| `npm run ci`        | Type check + build + test + lint + size     |
 
 To run a single test file or match by name:
 

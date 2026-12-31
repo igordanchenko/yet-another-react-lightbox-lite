@@ -5,8 +5,7 @@
     "correctness": "error"
   },
   "options": {
-    "typeAware": true,
-    "typeCheck": true
+    "typeAware": true
   },
   "rules": {
     "no-console": "error",
