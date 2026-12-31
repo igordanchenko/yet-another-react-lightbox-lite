@@ -11,7 +11,7 @@ import {
   translateLabel,
   translateSlideCounter,
   wrapIndex,
-} from "../src/utils";
+} from "../../src/utils";
 
 describe("scaleZoom", () => {
   it.for([

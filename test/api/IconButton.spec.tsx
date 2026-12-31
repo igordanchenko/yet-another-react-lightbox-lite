@@ -2,9 +2,8 @@ import { screen } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { IconButton } from "../src";
-import { Close } from "../src/components/icons";
-import { renderLightbox } from "./test-utils";
+import { IconButton } from "../../src";
+import { renderLightbox, TestIcon } from "../test-utils";
 
 describe("IconButton", () => {
   it("forwards ref to the underlying button element", () => {
@@ -12,7 +11,7 @@ describe("IconButton", () => {
 
     renderLightbox({
       toolbar: {
-        buttons: [<IconButton key="custom" ref={ref} label="Custom" icon={Close} />],
+        buttons: [<IconButton key="custom" ref={ref} label="Custom" icon={TestIcon} />],
       },
     });
 
@@ -27,7 +26,7 @@ describe("IconButton", () => {
           <IconButton
             key="custom"
             label="Custom"
-            icon={Close}
+            icon={TestIcon}
             id="custom-id"
             tabIndex={-1}
             data-testid="custom-button"
@@ -48,9 +47,9 @@ describe("IconButton", () => {
       labels: { Close: "Dismiss", Download: "Télécharger" },
       toolbar: {
         buttons: [
-          <IconButton key="known" label="Close" icon={Close} data-testid="known" />,
-          <IconButton key="custom-key" label="Download" icon={Close} data-testid="custom-key" />,
-          <IconButton key="untranslated" label="My custom action" icon={Close} data-testid="untranslated" />,
+          <IconButton key="known" label="Close" icon={TestIcon} data-testid="known" />,
+          <IconButton key="custom-key" label="Download" icon={TestIcon} data-testid="custom-key" />,
+          <IconButton key="untranslated" label="My custom action" icon={TestIcon} data-testid="untranslated" />,
         ],
       },
     });
@@ -66,7 +65,7 @@ describe("IconButton", () => {
     renderLightbox({
       toolbar: {
         buttons: [
-          <IconButton key="custom" label="Custom" icon={Close} disabled onClick={onClick} data-testid="custom" />,
+          <IconButton key="custom" label="Custom" icon={TestIcon} disabled onClick={onClick} data-testid="custom" />,
         ],
       },
     });
@@ -86,7 +85,7 @@ describe("IconButton", () => {
           <IconButton
             key="custom"
             label="Custom"
-            icon={Close}
+            icon={TestIcon}
             renderIcon={() => <span data-testid="custom-icon">X</span>}
             data-testid="custom"
           />,
@@ -110,7 +109,7 @@ describe("IconButton", () => {
           <IconButton
             key="custom"
             label="Custom"
-            icon={Close}
+            icon={TestIcon}
             onClick={callerClick}
             className="caller-class"
             data-testid="custom"

@@ -11,10 +11,14 @@ output.
 
 - **Build:** `npm run build` (clean → steamroll JS/`.d.ts` → lightningcss CSS)
 - **Type check:** `npm run typecheck` (`tsc` for `src`, `test`, and the vitest
-  config, then for `dev`; the build only checks `src`)
+  configs, then for `dev`; the build only checks `src`)
 - **Test:** `npm run test` (Vitest, jsdom)
+- **Test build output:** `npm run test:dist` (public API specs against `dist`;
+  requires a build)
+- **Test package:** `npm run test:package` (packs the library and checks types,
+  exports, and SSR as a consumer; requires a build)
 - **Single test file:**
-  `npx vitest run test/Lightbox.spec.tsx --coverage.enabled=false` (disable
+  `npx vitest run test/api/Lightbox.spec.tsx --coverage.enabled=false` (disable
   coverage or the 100% threshold fails on partial runs; add `-t "name"` to
   filter tests)
 - **Test UI:** `npm run test:ui`
@@ -25,7 +29,8 @@ output.
 - **Format:** `npm run format` (oxfmt, writes in place)
 - **Dev server:** `npm run dev` (Vite playground in `dev/`)
 - **Bundle size check:** `npm run size`
-- **Full CI:** `npm run ci` (typecheck + build + test + lint + size)
+- **Full CI:** `npm run ci` (typecheck + build + test + test:dist +
+  test:package + lint + size)
 
 ## Architecture
 
@@ -71,7 +76,10 @@ so the close transition can play before `setIndex(undefined)` fires in
 
 ## Testing
 
-- Tests live in `test/`
+- `test/api/` — specs that import only the public entry (`src`); `test:dist`
+  also runs them against `dist`
+- `test/internal/` — specs that import internal modules; run against `src` only
+- `test/package/` — checks of the packed library, run by `node --test`
 - `test/test-utils.tsx` — render helpers, `yarll__*` class selectors, and
   gesture simulation; use these instead of raw queries
 - `test/vitest.setup.ts` — stubs `ResizeObserver`, `resizeTo`, and `HTMLElement`

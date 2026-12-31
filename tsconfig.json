@@ -14,5 +14,5 @@
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true
   },
-  "exclude": ["dev", "dist"]
+  "exclude": ["dev", "dist", "test/package"]
 }

@@ -1,28 +1,33 @@
 import { act, screen } from "@testing-library/react";
 import { describe, it } from "vitest";
 
-import { IconButton, useController } from "../src";
-import { Close, Next, Previous } from "../src/components/icons";
-import { expectCurrentSlideToBe, expectLightboxToBeClosed, expectLightboxToBeOpen, renderLightbox } from "./test-utils";
+import { IconButton, useController } from "../../src";
+import {
+  expectCurrentSlideToBe,
+  expectLightboxToBeClosed,
+  expectLightboxToBeOpen,
+  renderLightbox,
+  TestIcon,
+} from "../test-utils";
 
 function PrevButton() {
   const { prev } = useController();
-  return <IconButton label="Previous (custom)" icon={Previous} onClick={prev} data-testid="prev" />;
+  return <IconButton label="Previous (custom)" icon={TestIcon} onClick={prev} data-testid="prev" />;
 }
 
 function NextButton() {
   const { next } = useController();
-  return <IconButton label="Next (custom)" icon={Next} onClick={next} data-testid="next" />;
+  return <IconButton label="Next (custom)" icon={TestIcon} onClick={next} data-testid="next" />;
 }
 
 function CloseButton() {
   const { close } = useController();
-  return <IconButton label="Close (custom)" icon={Close} onClick={close} data-testid="close" />;
+  return <IconButton label="Close (custom)" icon={TestIcon} onClick={close} data-testid="close" />;
 }
 
 function GotoLastButton() {
   const { goto } = useController();
-  return <IconButton label="Last (custom)" icon={Next} onClick={() => goto(2)} data-testid="goto-last" />;
+  return <IconButton label="Last (custom)" icon={TestIcon} onClick={() => goto(2)} data-testid="goto-last" />;
 }
 
 describe("useController", () => {

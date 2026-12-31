@@ -47,22 +47,24 @@ npm install
 
 ### Scripts
 
-| Script              | Purpose                                     |
-| ------------------- | ------------------------------------------- |
-| `npm run dev`       | Start the Vite dev server from `dev/`       |
-| `npm test`          | Run the Vitest suite                        |
-| `npm run test:ui`   | Run Vitest with the interactive UI          |
-| `npm run typecheck` | Type-check the sources, tests, and `dev/`   |
-| `npm run lint`      | Lint with oxlint and stylelint              |
-| `npm run format`    | Format with oxfmt (writes in place)         |
-| `npm run build`     | Build CSS + JS into `dist/`                 |
-| `npm run size`      | Print the minified + gzipped JS bundle size |
-| `npm run ci`        | Type check + build + test + lint + size     |
+| Script                 | Purpose                                      |
+| ---------------------- | -------------------------------------------- |
+| `npm run dev`          | Start the Vite dev server from `dev/`        |
+| `npm test`             | Run the Vitest suite                         |
+| `npm run test:dist`    | Run the public API specs against `dist/`     |
+| `npm run test:package` | Check the packed library as a consumer       |
+| `npm run test:ui`      | Run Vitest with the interactive UI           |
+| `npm run typecheck`    | Type-check the sources, tests, and `dev/`    |
+| `npm run lint`         | Lint with oxlint and stylelint               |
+| `npm run format`       | Format with oxfmt (writes in place)          |
+| `npm run build`        | Build CSS + JS into `dist/`                  |
+| `npm run size`         | Print the minified + gzipped JS bundle size  |
+| `npm run ci`           | Type check + build + all tests + lint + size |
 
 To run a single test file or match by name:
 
 ```sh
-npx vitest run test/Lightbox.spec.tsx
+npx vitest run test/api/Lightbox.spec.tsx
 npx vitest run -t "name substring"
 ```
 
@@ -95,6 +97,11 @@ ad-hoc DOM queries so tests stay consistent.
 Coverage thresholds are 100% on `src/**` (excluding `index.ts`, `types.ts`, and
 `.d.ts` files). When adding behavior, add a test that exercises it through the
 public component API rather than calling internal helpers directly.
+
+Specs in `test/api` import only the public entry, and also run against the build
+output with `npm run test:dist`. Specs in `test/internal` can import internal
+modules. `npm run test:package` packs the library and checks it in a temporary
+project. Both of these scripts require a build.
 
 ### Releases
 

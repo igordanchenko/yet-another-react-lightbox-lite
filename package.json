@@ -38,12 +38,14 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "format": "oxfmt",
     "test": "vitest run",
+    "test:dist": "vitest run --config vitest.dist.config.ts",
+    "test:package": "node --test test/package/package.mjs",
     "test:ui": "vitest --ui",
     "dev": "vite --config dev/vite.config.ts",
     "dev:build": "vite build --config dev/vite.config.ts",
     "dev:preview": "vite preview --config dev/vite.config.ts",
     "size": "size-limit",
-    "ci": "npm-run-all typecheck build test lint size"
+    "ci": "npm-run-all typecheck build test test:dist test:package lint size"
   },
   "peerDependencies": {
     "@types/react": "^18 || ^19",

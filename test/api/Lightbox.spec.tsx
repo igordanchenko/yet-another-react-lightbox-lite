@@ -1,10 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createContext, createElement, createRef, type Ref } from "react";
+import { createElement, createRef, type Ref } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { type LightboxRef, type RenderFunction, type RenderSlideProps, useZoom } from "../src";
-import { makeUseContext } from "../src/utils";
+import { type LightboxRef, type RenderFunction, type RenderSlideProps, useController, useZoom } from "../../src";
 import {
   clickButtonClose,
   clickButtonNext,
@@ -35,9 +34,9 @@ import {
   wheelSwipe,
   wheelZoom,
   withFakeTimers,
-} from "./test-utils";
+} from "../test-utils";
 
-declare module "../src/types" {
+declare module "../../src/types" {
   interface CustomSlide extends GenericSlide {
     type: "custom-slide";
   }
@@ -638,8 +637,8 @@ describe("Lightbox", () => {
 
   it("supports proper context nesting", () => {
     suppressConsoleErrors(() =>
-      expect(() => render(createElement(() => makeUseContext("useTest", createContext(null))()))).toThrowError(
-        "useTest must be used inside <Lightbox>",
+      expect(() => render(createElement(() => useController() && null))).toThrowError(
+        "useController must be used inside <Lightbox>",
       ),
     );
   });

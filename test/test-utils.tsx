@@ -121,6 +121,11 @@ export function wheelZoom(deltaX: number, deltaY: number) {
   });
 }
 
+/** Placeholder for the required `icon` prop */
+export function TestIcon(props: ComponentProps<"svg">) {
+  return <svg {...props} />;
+}
+
 type LightboxTestProps = Partial<ComponentProps<typeof Lightbox>>;
 
 function LightboxTest(props: LightboxTestProps) {
